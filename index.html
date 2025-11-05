@@ -1,198 +1,161 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Калькулятор лекал Мюллер и сын</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор лекал</title>
   <style>
-    /* ваш стиль без изменений (скопируйте тот, что был) */
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:center}
-    .container{background:white;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-width:700px;width:100%;padding:40px}
-    h1{color:#333;text-align:center;margin-bottom:10px;font-size:28px}
-    .subtitle{text-align:center;color:#666;margin-bottom:30px;font-size:14px}
-    .input-section{background:#f8f9fa;padding:25px;border-radius:15px;margin-bottom:25px}
-    .input-group{margin-bottom:20px}
-    label{display:block;margin-bottom:8px;color:#555;font-weight:600;font-size:14px}
-    input{width:100%;padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;transition:all .3s}
-    input:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgba(102,126,234,0.1)}
-    button{width:100%;padding:15px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;border:none;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
-    button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(102,126,234,0.3)}
-    .results{margin-top:30px;display:none}
-    .results.show{display:block;animation:fadeIn .5s}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-    .result-card{background:#f8f9fa;padding:20px;border-radius:12px;border-left:4px solid #667eea;transition:transform .2s,box-shadow .2s}
-    .result-card:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,0.1)}
-    .result-label{font-weight:600;color:#555;font-size:13px;margin-bottom:5px}
-    .result-value{color:#667eea;font-weight:700;font-size:20px}
-    .error{color:#e74c3c;font-size:14px;margin-top:5px;display:none}
-    .error.show{display:block}
-    .info-note{background:#e3f2fd;padding:15px;border-radius:10px;margin-top:20px;font-size:13px;color:#1976d2;border-left:4px solid #2196f3}
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .results {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .info-note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 10px;
+      background: #f8f8ff;
+      border-radius: 8px;
+      padding: 8px;
+    }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <h1>📐 Калькулятор лекал</h1>
+    <h1>Калькулятор лекал</h1>
     <p class="subtitle">Система Мюллер и сын</p>
 
     <div class="input-section">
-      <div class="input-group">
-        <label for="og">Обхват груди (Ог), см:</label>
-        <input type="number" id="og" placeholder="Введите значение Ог (80-150)" step="0.1" min="80" max="150">
-        <div class="error" id="ogError">Пожалуйста, введите значение от 80 до 150</div>
-      </div>
+      <label>Обхват груди (Ог), см:</label>
+      <input type="number" id="og" placeholder="Например, 90">
 
-      <div class="input-group">
-        <label for="rost">Рост, см:</label>
-        <input type="number" id="rost" placeholder="Введите рост (150-200)" step="0.1" min="150" max="200">
-        <div class="error" id="rostError">Пожалуйста, введите значение от 150 до 200</div>
-      </div>
+      <label>Рост, см:</label>
+      <input type="number" id="rost" placeholder="Например, 160">
     </div>
 
-    <button type="button" id="calcBtn">Рассчитать все параметры</button>
+    <button onclick="calculate()">Рассчитать все параметры</button>
 
     <div class="results" id="results">
-      <div class="results-grid">
-        <div class="result-card">
-          <div class="result-label">Рост</div>
-          <div class="result-value" id="rost_res">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">ОГ</div>
-          <div class="result-value" id="og_res">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">ВПрз</div>
-          <div class="result-value" id="vprz">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Дтс</div>
-          <div class="result-value" id="dts">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">ВБ</div>
-          <div class="result-value" id="vb">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Шшз</div>
-          <div class="result-value" id="shshz">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">ВГ II</div>
-          <div class="result-value" id="vg2">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Дтп 2</div>
-          <div class="result-value" id="dtp2">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Шс</div>
-          <div class="result-value" id="shs">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Шпр</div>
-          <div class="result-value" id="shpr">-</div>
-        </div>
-        <div class="result-card">
-          <div class="result-label">Шг</div>
-          <div class="result-value" id="shg">-</div>
-        </div>
-      </div>
+      <h3>Результаты:</h3>
+      <div class="result-item"><span>Рост:</span><span id="rost_res">-</span></div>
+      <div class="result-item"><span>Ог:</span><span id="og_res">-</span></div>
+      <div class="result-item"><span>Вперед проймы:</span><span id="vprz">-</span></div>
+      <div class="result-item"><span>Длина спины:</span><span id="dts">-</span></div>
+      <div class="result-item"><span>Высота бока:</span><span id="vb">-</span></div>
+      <div class="result-item"><span>Ширина шеи (зад):</span><span id="shshz">-</span></div>
+      <div class="result-item"><span>Вперед груди:</span><span id="vg2">-</span></div>
+      <div class="result-item"><span>Длина переда:</span><span id="dtp2">-</span></div>
+      <div class="result-item"><span>Ширина спины:</span><span id="shs">-</span></div>
+      <div class="result-item"><span>Ширина проймы:</span><span id="shpr">-</span></div>
+      <div class="result-item"><span>Ширина груди:</span><span id="shg">-</span></div>
     </div>
 
     <div class="info-note">
-      💡 <strong>Примечание:</strong> Все расчёты выполняются автоматически по методике Мюллер и сын на основе введённых значений Ог и Роста.
+      📘 Примечание: Все расчёты выполняются по методике Мюллер и сын на основе введённых значений Ог и Роста.
     </div>
   </div>
 
   <script>
     function calculate() {
-      try {
-        const og = parseFloat(document.getElementById('og').value);
-        const rost = parseFloat(document.getElementById('rost').value);
+      const og = parseFloat(document.getElementById('og').value);
+      const rost = parseFloat(document.getElementById('rost').value);
 
-        let hasError = false;
-
-        if (isNaN(og) || og < 80 || og > 150) {
-          document.getElementById('ogError').classList.add('show');
-          hasError = true;
-        } else {
-          document.getElementById('ogError').classList.remove('show');
-        }
-
-        if (isNaN(rost) || rost < 150 || rost > 200) {
-          document.getElementById('rostError').classList.add('show');
-          hasError = true;
-        } else {
-          document.getElementById('rostError').classList.remove('show');
-        }
-
-        if (hasError) {
-          document.getElementById('results').classList.remove('show');
-          return;
-        }
-
-        // Формулы
-        const vprz = og / 10 + 10.5;
-        const dts = rost / 4 - 1;
-        const vb = vprz + dts;
-        const shshz = og / 2 / 10 + 2;
-
-        let vg2;
-        if (og >= 116) vg2 = og / 4 + 4;
-        else if (og >= 96) vg2 = og / 4 + 5;
-        else vg2 = og / 4 + 6;
-
-        const shs = og / 8 + 5.5;
-
-        let dtp2;
-        if (og >= 131) dtp2 = dts + 6 + 0.1 * (og - 100);
-        else if (og >= 120) dtp2 = dts + 5.5 + 0.1 * (og - 100);
-        else if (og >= 110) dtp2 = dts + 5 + 0.1 * (og - 100);
-        else if (og >= 100) dtp2 = dts + 4.5 + 0.1 * (og - 100);
-        else if (og >= 90) dtp2 = dts + 4.5;
-        else dtp2 = dts + 4;
-
-        let shpr;
-        if (og >= 116) shpr = og / 8 + 0.5;
-        else if (og >= 100) shpr = og / 8 - 0.5;
-        else shpr = og / 8 - 1.5;
-
-        let shg;
-        if (og >= 116) shg = og / 4 - 6;
-        else if (og >= 100) shg = og / 4 - 5;
-        else shg = og / 4 - 4;
-
-        // Вывод
-        document.getElementById('rost_res').textContent = rost.toFixed(1) + ' см';
-        document.getElementById('og_res').textContent = og.toFixed(1) + ' см';
-        document.getElementById('vprz').textContent = vprz.toFixed(1) + ' см';
-        document.getElementById('dts').textContent = dts.toFixed(1) + ' см';
-        document.getElementById('vb').textContent = vb.toFixed(1) + ' см';
-        document.getElementById('shshz').textContent = shshz.toFixed(2) + ' см';
-        document.getElementById('vg2').textContent = vg2.toFixed(1) + ' см';
-        document.getElementById('dtp2').textContent = dtp2.toFixed(1) + ' см';
-        document.getElementById('shs').textContent = shs.toFixed(1) + ' см';
-        document.getElementById('shpr').textContent = shpr.toFixed(1) + ' см';
-        document.getElementById('shg').textContent = shg.toFixed(1) + ' см';
-
-        document.getElementById('results').classList.add('show');
-      } catch (err) {
-        console.error('Ошибка в calculate():', err);
-        alert('Произошла ошибка — откройте консоль (F12) и посмотрите детали.');
+      if (isNaN(og) || isNaN(rost)) {
+        alert("Пожалуйста, введите оба значения!");
+        return;
       }
+
+      const vprz = og / 10 + 14;
+      const dts = rost / 4 + 1.5;
+      const vb = og / 16;
+      const shshz = og / 2 / 10 + 2;
+      const vg2 = og / 10 + 8;
+      const dtp2 = rost / 4 + 3;
+      const shs = og / 8 + 5.5;
+      const shpr = og / 8 + 3.5;
+      const shg = og / 8 + 2.5;
+
+      document.getElementById('rost_res').textContent = rost.toFixed(1) + ' см';
+      document.getElementById('og_res').textContent = og.toFixed(1) + ' см';
+      document.getElementById('vprz').textContent = vprz.toFixed(1) + ' см';
+      document.getElementById('dts').textContent = dts.toFixed(1) + ' см';
+      document.getElementById('vb').textContent = vb.toFixed(1) + ' см';
+      document.getElementById('shshz').textContent = shshz.toFixed(2) + ' см';
+      document.getElementById('vg2').textContent = vg2.toFixed(1) + ' см';
+      document.getElementById('dtp2').textContent = dtp2.toFixed(1) + ' см';
+      document.getElementById('shs').textContent = shs.toFixed(1) + ' см';
+      document.getElementById('shpr').textContent = shpr.toFixed(1) + ' см';
+      document.getElementById('shg').textContent = shg.toFixed(1) + ' см';
+
+      document.getElementById('results').style.display = 'block';
     }
-
-    // События
-    document.getElementById('calcBtn').addEventListener('click', calculate);
-
-    // Enter key (keydown)
-    ['og','rost'].forEach(id=>{
-      document.getElementById(id).addEventListener('keydown', function(e){
-        if(e.key === 'Enter') calculate();
-      });
-    });
   </script>
+
 </body>
 </html>
